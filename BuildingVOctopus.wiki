@@ -1,0 +1,54 @@
+#summary This page describes how you can build v-octopus releases using Apache ANT
+#labels Phase-Deploy
+
+= Introduction =
+
+I'm assuming you have basic knowledge of Apache ANT and its build.xml file structure, as well as of JAVA :) (of course!) The only thing you need to do is to run:
+
+'ant package' so you will generate:
+ * An exec directory containing the distributed v-octopus web server;
+ * A zip file from v-octopus web server.
+
+= Details =
+
+Using Eclipse IDE, ran the server-side build and the output was as follows:
+
+
+Here is the output of my first package that was uploaded into Google Code Downloads section:
+
+{{{
+Buildfile: /home/marcello/development/workspace-sfsu/voctopusHttpd/build.xml
+init:
+del:
+compile:
+    [javac] Compiling 17 source files to /home/marcello/development/workspace-sfsu/voctopusHttpd/tmp/classes
+dist:
+   [delete] Deleting: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/MANIFEST.MF
+      [jar] Building jar: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/02-10/v-octopus-webserver-200802101803-0.1-b14.jar
+     [copy] Copying 1 file to /home/marcello/development/workspace-sfsu/voctopusHttpd/dist
+package:
+   [delete] Deleting directory /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec
+    [mkdir] Created dir: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec
+    [mkdir] Created dir: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/bin
+    [mkdir] Created dir: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/config
+    [mkdir] Created dir: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/scripts
+    [mkdir] Created dir: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/webocean
+     [copy] Copying 1 file to /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/bin
+   [delete] Deleting: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/v-octopus-webserver-0.1.jar
+     [copy] Copying 1 file to /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/config
+     [copy] Copying 1 file to /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/config
+      [zip] Building zip: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/v-octopus-webserver-0.1.zip
+release:
+ [gcupload] The upload URL is https://v-octopus.googlecode.com/files
+ [gcupload] Attempting to connect (username is marcello.sales)...
+ [gcupload] Sending request parameters...
+ [gcupload] Sending file...
+ [gcupload] Upload finished. Reading response.
+ [gcupload] HTTP Response Headers: {Set-Cookie=[PREF=ID=08b5c22b323aadde:TM=1202695423:LM=1202695423:S=gTFxQf_6qsp5SmEZ; expires=Wed, 10-Feb-2010 02:03:43 GMT; 
+path=/; domain=.google.com], Date=[Mon, 11 Feb 2008 02:03:43 GMT], Content-Type=[text/html; 
+charset=ISO-8859-1], Server=[codesite_downloads], Transfer-Encoding=[chunked], null=[HTTP/1.1 201 Created], 
+Cache-Control=[private, x-gzip-ok=""], Location=[http://v-octopus.googlecode.com/files/v-octopus-webserver-0.1.zip]}
+ [gcupload] File uploaded successfully.
+BUILD SUCCESSFUL
+Total time: 2 seconds
+}}}
