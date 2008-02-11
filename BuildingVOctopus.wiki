@@ -1,5 +1,5 @@
 #summary This page describes how you can build v-octopus releases using Apache ANT
-#labels Phase-Deploy
+#labels Phase-Deploy,Featured
 
 = Introduction =
 
