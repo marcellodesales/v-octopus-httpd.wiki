@@ -22,15 +22,15 @@ The Http requests are broken down into 3 different types of requests: Content, S
 
 === Http Request Interpreter ===
 
-* Http Request Terminal Expression
-* Http Request Non-Terminal Expression
+ *Http Request Terminal Expression
+ *Http Request Non-Terminal Expression
 
 === Http Request Handlers ===
 
-* Http Web Content
-* Http Script Execution
-* Http Web Service Execution
+ *Http Web Content
+ *Http Script Execution
+ *Http Web Service Execution
 
 == Http Response ==
 
-* Decorators for all Http Request Handlers
+ *Decorators for all Http Request Handlers
