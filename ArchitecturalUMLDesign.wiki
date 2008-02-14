@@ -16,14 +16,20 @@ http://v-octopus.googlecode.com/svn/trunk/voctopusHttpd/docs/modeling/Architectu
 
 This vOctopus Web Server continues being aggregated by a pool of client connections, this time encapsulated by HttpClientConnection. It just then depends on the HttpRequest and HttpResponse interfaces. These interfaces contain the Singleton of the HttpConfigurationMediator.
 
+== Resquest-Response Mediator
+
+ * A Request-Response mediator was introduced in order to provide a central way to mediate the request-response logic;
+
+=== Http Request Interpreter ===
+
+ * The HTTP Request Interpreter was improved in a way to support the complete concept of an Interpreter, composed by Non-Terminal and Terminal expressions;
+ * By interpreting the HTTP Request, the Interpreter uses the Interpreter Context to have the correct implementation of the HTTP Request for either a web content, a Script execution or a web service request from the HTTP Request Factory;
+
 == Http Request ==
 
 The Http requests are broken down into 3 different types of requests: Content, Script and Web Service based requests. Each of them are going to be responsible to handle a given type of request. 
 
-=== Http Request Interpreter ===
-
- *Http Request Terminal Expression
- *Http Request Non-Terminal Expression
+- Having an HTTP request, then a chain of responsibility starts and an HTTP request handler implementation is obtained from the factory that can handle that type of request;
 
 === Http Request Handlers ===
 
