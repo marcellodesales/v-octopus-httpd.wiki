@@ -16,7 +16,7 @@ http://v-octopus.googlecode.com/svn/trunk/voctopusHttpd/docs/modeling/Architectu
 
 This vOctopus Web Server continues being aggregated by a pool of client connections, this time encapsulated by HttpClientConnection. It just then depends on the HttpRequest and HttpResponse interfaces. These interfaces contain the Singleton of the HttpConfigurationMediator.
 
-== Resquest-Response Mediator
+== Resquest-Response Mediator ==
 
  * A Request-Response mediator was introduced in order to provide a central way to mediate the request-response logic;
 
