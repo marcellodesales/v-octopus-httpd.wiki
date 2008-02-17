@@ -9,7 +9,21 @@ VOctopus will make use of Aspects when necessary in order to increase productivi
 
 = Details =
 
-The first aspect implemented on this server is the VOctopusWebServerLogger. It is intended to be a tracer for all the method calls inside of the package of the application. It contains a few advices on the pointcuts created. 
+== VOctopusWebServerLogging Aspect ==
+
+Aspects is created using the aspect-oriented language AspectJ. In this case, it's related to Java, but you can find others online that adapts to other programming language.
+
+In a nutshell, AspectJ comes handy in the case of the Loggin concern, something that's not an intrinsic part of the business logic of the Web Server. As a result, the aspect of Loggin is added to the following artifact:
+
+{{{
+http://code.google.com/p/v-octopus/source/browse/trunk/voctopusHttpd/src/edu/sfsu/cs/csc867/msales/voctopus/aspect/loggin/VOctopusExecutionLoggin.aj?r=20 
+}}}
+
+Everything starts with the definition of pointcuts. Pointcuts are points in the system where you want AspectJ to verify, in order to be able to intercept that point and then waive the code with the changes you are going to make. 
+
+Then next step is the creation of Advices. By advising on what you want to do on the given pointcuts you will be exploring the power of accessing the execution of a given piece of code around the pointcuts. This is called Join Point since it will give a specific scenario of interception, say, "before return", "after exception thrown" are examples of that.
+
+The first aspect implemented on this server is the VOctopusWebServerLogging. It is intended to be a tracer for all the method calls inside of the package of the application. It contains a few advices on the pointcuts created. 
 
 The screenshot below shows the Eclipse plugin "Aspect Visualization", where it details the cross-cutting on each section of the classes of the server's package. 
 
