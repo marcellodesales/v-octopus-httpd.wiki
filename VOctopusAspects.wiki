@@ -1,0 +1,16 @@
+#summary This document describes all the Aspects implemented to overcome certain cross-cutting concerns of the webserver.
+#labels Featured,Phase-Implementation,Phase-Design
+
+= Introduction =
+
+Aspect-Oriented Programming is the paradigm of programming languages that complements Object-Oriented Programming in a way to avoid intrusive code that does not make part of the business logic of a given section. Examples of those are Loggin, Persistence, Security, Cache, Code Policy, and so on.  
+
+VOctopus will make use of Aspects when necessary in order to increase productivity and decrease coupling among the classes with frameworks that are intrusive. 
+
+= Details =
+
+The first aspect implemented on this server is the VOctopusWebServerLogger. It is intended to be a tracer for all the method calls inside of the package of the application. It contains a few advices on the pointcuts created. 
+
+The screenshot below shows the Eclipse plugin "Aspect Visualization", where it details the cross-cutting on each section of the classes of the server's package. 
+
+http://v-octopus.googlecode.com/svn-history/r22/trunk/voctopusHttpd/docs/Screenshot-Aspect-Visualization-voctopusHttpd-src-edu.sfsu.cs.csc867.msales.voctopus.VOctopusWebServer.java-EclipsePlatform.png
