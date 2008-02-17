@@ -9,11 +9,13 @@ VOctopus will make use of Aspects when necessary in order to increase productivi
 
 = Details =
 
-== VOctopusWebServerLogging Aspect ==
+== VOctopusWebServerLoggin Aspect ==
 
 Aspects is created using the aspect-oriented language AspectJ. In this case, it's related to Java, but you can find others online that adapts to other programming language.
 
 In a nutshell, AspectJ comes handy in the case of the Loggin concern, something that's not an intrinsic part of the business logic of the Web Server. As a result, the aspect of Loggin is added to the following artifact:
+
+r20 Brings more details about this artifact...
 
 {{{
 http://code.google.com/p/v-octopus/source/browse/trunk/voctopusHttpd/src/edu/sfsu/cs/csc867/msales/voctopus/aspect/loggin/VOctopusExecutionLoggin.aj?r=20 
