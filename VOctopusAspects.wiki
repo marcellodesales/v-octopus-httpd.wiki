@@ -1,4 +1,4 @@
-#summary This document describes all the Aspects implemented to overcome certain cross-cutting concerns of the webserver.
+#summary This document describes all the Aspects implemented to overcome certain cross-cutting concerns of the webserver, and discussed at my blog entry [http://distributed-agility.blogspot.com/2008/02/aop-rescued-me-today.html AOP rescued me today].
 #labels Featured,Phase-Implementation,Phase-Design
 
 = Introduction =
