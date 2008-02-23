@@ -1,4 +1,4 @@
-#summary This document describes all the Aspects implemented to overcome certain cross-cutting concerns of the webserver, and discussed at my blog entry [http://distributed-agility.blogspot.com/2008/02/aop-rescued-me-today.html AOP rescued me today].
+#summary This document describes all the Aspects implemented to overcome certain cross-cutting concerns of the webserver.
 #labels Featured,Phase-Implementation,Phase-Design
 
 = Introduction =
@@ -6,6 +6,8 @@
 Aspect-Oriented Programming is the paradigm of programming languages that complements Object-Oriented Programming in a way to avoid intrusive code that does not make part of the business logic of a given section. Examples of those are Loggin, Persistence, Security, Cache, Code Policy, and so on.  
 
 VOctopus will make use of Aspects when necessary in order to increase productivity and decrease coupling among the classes with frameworks that are intrusive. 
+
+The ideas were described at my blog entry [http://distributed-agility.blogspot.com/2008/02/aop-rescued-me-today.html AOP rescued me today].
 
 = Details =
 
