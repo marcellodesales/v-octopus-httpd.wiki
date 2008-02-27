@@ -1,0 +1,29 @@
+#summary The summary of each release with important notes
+#labels Featured
+
+= Introduction =
+
+You will find important details on the features of each release of vOctopus. Look at the different features and always use the newest version available in the Downloads page.
+
+= Release History =
+
+== vOctopus 0.2.2 ==
+
+ * Full support to Directory Listing
+ * Full support to ASCII files
+ * Full support for Unknown files
+ * Improved error handling for configuration problems based on the httpd.conf file;
+ * Support to the following Apache configuration variables:
+
+   http://code.google.com/p/v-octopus/source/browse/trunk/voctopusHttpd/conf/httpd.conf
+ 
+ * Directory listing is based on in-memory page;
+ * Ability to specify the DirectoryIndex variable, in order to specify the possible indexes to be searched while browsing a directory.
+
+== vOctopus 0.2 ==
+
+ * First version with the updated architectural changes;
+
+== vOctopus 0.1 ==
+
+ * First draft of the server, running with the skeleton provided;
