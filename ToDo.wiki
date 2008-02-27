@@ -42,7 +42,7 @@ Execution of any CGI related code through the implementation of modules
  * (yXX) Implementation of Ruby Execution Handlers
  * (yXX) Implementation of Perl Execution Handlers
 
-== Loggin Capabilities
+== Loggin Capabilities ==
  * (yXX) Access Log: Web Server Access Log, based on Log4J pattern configuration included on httpd.conf
 
 {{{
