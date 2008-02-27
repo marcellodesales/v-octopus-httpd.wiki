@@ -1,0 +1,12 @@
+#summary Documentation verified while developing the vOctopus
+#labels Featured,Phase-QA,Phase-Design,Phase-Implementation,Phase-Requirements
+
+= Introduction =
+
+This page contains the list of the topics researched during the development of the server. 
+
+= HTTP Protocol Topics =
+
+== Htaccess File ==
+
+ * http://httpd.apache.org/docs/2.0/howto/htaccess.html
