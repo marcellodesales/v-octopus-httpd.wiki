@@ -2,11 +2,10 @@
 #labels Featured,Phase-Design
 
 = Introduction =
-After feeling the "bad smell" of the code provided by the class, I decided to design the architecture of the webserver. The idea is to respect the good principles of Object-Oriented Programming and Design-Patterns.
 
-This designs has the basic good principle in Object-Oriented Programming defined as "Loosely Coupling, High Cohesion". The previous set of classes provided by the CSC867 is designed in a way that it presents a very tight-coupling among lots of the classes. In this way, the design here will address such problems like having the configuration class being passed as a parameter through methods (it should be used through a mediator or just a singleton). More about it can be read at [http://javaboutique.internet.com/tutorials/coupcoh/ Coupling and Cohesion: The Two Cornerstones of OO Programming].
+This is the architectural design the webserver, basically an instance of the UML Class Diagram. The idea is to respect the good principles of Object-Oriented Programming and Design-Patterns. In this way, we want to achieve the basic good principles in Object-Oriented Programming defined as "Loosely Coupling, High Cohesion". More about it can be read at [http://javaboutique.internet.com/tutorials/coupcoh/ Coupling and Cohesion: The Two Cornerstones of OO Programming].
 
-Similarly, everything defined in class was defined in terms of Classes. There's no Interfaces whatsoever and since I was thinking about evolving this Web Server to offer not only HTTP requests, but any other types to better support other technologies such as WEBDAV, REST, etc. As a consequence, a serious refactoring is necessary in order to change this scenario and the basic of Design-Pattern is to "Program to an interface, not an implementation". The Gamma, author from the Gang of Four (Go4) discussed this and other patterns at [http://www.artima.com/lejava/articles/designprinciples.html Design Principles].
+Similarly, thinking about evolving this Web Server to offer not only the default HTTP requests, but any other types to better support other technologies such as WEBDAV, REST, etc. As a consequence, a serious refactoring is necessary in order to change this scenario and the basic of Design-Pattern is to "Program to an interface, not an implementation". The Gamma, author from the Gang of Four (Go4) discussed this and other patterns at [http://www.artima.com/lejava/articles/designprinciples.html Design Principles].
 
 = Details =
 
