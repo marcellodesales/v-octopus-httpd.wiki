@@ -9,16 +9,22 @@ You will find important details on the features of each release of vOctopus. Loo
 
 == vOctopus 0.2.2 ==
 
- * Full support to Directory Listing
- * Full support to ASCII files
- * Full support for Unknown files
- * Improved error handling for configuration problems based on the httpd.conf file;
- * Support to the following Apache configuration variables:
+ * Full support to handle file not found
+http://v-octopus.googlecode.com/svn-history/r42/trunk/voctopusHttpd/docs/Screenshot-404NotFoundHandled-MozillaFirefox.png
 
+ * Full support to Directory Listing, when it doesn't contain a file registered as DirectoryIndex
+http://v-octopus.googlecode.com/svn-history/r42/trunk/voctopusHttpd/docs/Screenshot-directory-without-document-index-MozillaFirefox.png
+
+ * Full support to ASCII files
+http://v-octopus.googlecode.com/svn-history/r42/trunk/voctopusHttpd/docs/Screenshot-text-file-MozillaFirefox.png
+
+ * Full support for Unknown files
+http://v-octopus.googlecode.com/svn-history/r42/trunk/voctopusHttpd/docs/Screenshot-UnknownFileHandled-MozillaFirefox.png
+
+ * Support to the following Apache configuration variables:
+{{{
    http://code.google.com/p/v-octopus/source/browse/trunk/voctopusHttpd/conf/httpd.conf
- 
- * Directory listing is based on in-memory page;
- * Ability to specify the DirectoryIndex variable, in order to specify the possible indexes to be searched while browsing a directory.
+}}}
 
 == vOctopus 0.2 ==
 
