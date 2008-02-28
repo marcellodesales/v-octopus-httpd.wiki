@@ -1,5 +1,5 @@
 #summary The summary of each release with important notes
-#labels Featured
+#labels Featured,Phase-Support,Phase-Deploy
 
 = Introduction =
 
