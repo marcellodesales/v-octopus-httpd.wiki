@@ -5,6 +5,8 @@
 
 You will find important details on the features of each release of vOctopus. Look at the different features and always use the newest version available in the Downloads page. Starting from version 0.2, you can take a look at the [http://code.google.com/p/v-octopus/wiki/ArchitecturalUMLDesign ArchitecturalUMLDesign]  which describes the design decisions on the server. Moreover, vOctopus also makes usage of Aspect-Oriented Programming using AspectJ 5; Loggin was the first one implemented. Take a look at which important areas are at the section [http://code.google.com/p/v-octopus/wiki/VOctopusAspects VOctopusAspects]. 
 
+If you want to install vOctopus, download the most updated version from eh Downloads section, and read the instructions at [http://code.google.com/p/v-octopus/wiki/BuildingVOctopus BuildingVOctopus]
+
 = Release History =
 
 == vOctopus 0.2.2 ==
