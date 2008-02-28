@@ -21,34 +21,37 @@ Buildfile: /home/marcello/development/workspace-sfsu/voctopusHttpd/build.xml
 init:
 del:
 compile:
-    [javac] Compiling 17 source files to /home/marcello/development/workspace-sfsu/voctopusHttpd/tmp/classes
+    [javac] Compiling 53 source files to /home/marcello/development/workspace-sfsu/voctopusHttpd/tmp/classes
 dist:
    [delete] Deleting: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/MANIFEST.MF
-      [jar] Building jar: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/02-10/v-octopus-webserver-200802101803-0.1-b14.jar
+      [jar] Building jar: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/02-27/v-octopus-webserver-200802272257-0.2.2.1-b50.jar
      [copy] Copying 1 file to /home/marcello/development/workspace-sfsu/voctopusHttpd/dist
 package:
    [delete] Deleting directory /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec
     [mkdir] Created dir: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec
     [mkdir] Created dir: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/bin
-    [mkdir] Created dir: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/config
+    [mkdir] Created dir: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/conf
+    [mkdir] Created dir: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/logs
     [mkdir] Created dir: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/scripts
     [mkdir] Created dir: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/webocean
+    [mkdir] Created dir: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/src
+     [copy] Copying 35 files to /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/src
+     [copy] Copying 1 file to /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/webocean
+     [copy] Copying 1 file to /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/webocean
      [copy] Copying 1 file to /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/bin
-   [delete] Deleting: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/v-octopus-webserver-0.1.jar
-     [copy] Copying 1 file to /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/config
-     [copy] Copying 1 file to /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/config
-      [zip] Building zip: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/v-octopus-webserver-0.1.zip
+   [delete] Deleting: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/v-octopus-webserver-0.2.2.1.jar
+     [copy] Copying 1 file to /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/conf
+     [copy] Copying 1 file to /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/exec/conf
+      [zip] Building zip: /home/marcello/development/workspace-sfsu/voctopusHttpd/dist/v-octopus-webserver-0.2.2.1.zip
 release:
  [gcupload] The upload URL is https://v-octopus.googlecode.com/files
  [gcupload] Attempting to connect (username is marcello.sales)...
  [gcupload] Sending request parameters...
  [gcupload] Sending file...
  [gcupload] Upload finished. Reading response.
- [gcupload] HTTP Response Headers: {Set-Cookie=[PREF=ID=08b5c22b323aadde:TM=1202695423:LM=1202695423:S=gTFxQf_6qsp5SmEZ; expires=Wed, 10-Feb-2010 02:03:43 GMT; 
-path=/; domain=.google.com], Date=[Mon, 11 Feb 2008 02:03:43 GMT], Content-Type=[text/html; 
-charset=ISO-8859-1], Server=[codesite_downloads], Transfer-Encoding=[chunked], null=[HTTP/1.1 201 Created], 
-Cache-Control=[private, x-gzip-ok=""], Location=[http://v-octopus.googlecode.com/files/v-octopus-webserver-0.1.zip]}
+ [gcupload] HTTP Response Headers: {null=[HTTP/1.1 201 Created], Set-Cookie=[PREF=ID=c211218b2d39127a:TM=1204181838:LM=1204181838:S=kNVCh9945beVGtpm; expires=Sat, 27-Feb-2010 06:57:18 GMT; path=/; domain=.google.com], Date=[Thu, 28 Feb 2008 06:57:18 GMT], Content-Type=[text/html; charset=ISO-8859-1], Server=[codesite_downloads], Transfer-Encoding=[chunked], Cache-Control=[private, x-gzip-ok=""], Location=[http://v-octopus.googlecode.com/files/v-octopus-webserver-0.2.2.1.zip]}
  [gcupload] File uploaded successfully.
 BUILD SUCCESSFUL
-Total time: 2 seconds
+Total time: 4 seconds
+
 }}}
