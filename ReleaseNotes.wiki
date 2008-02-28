@@ -5,7 +5,10 @@
 
 You will find important details on the features of each release of vOctopus. Look at the different features and always use the newest version available in the Downloads page. Starting from version 0.2, you can take a look at the [http://code.google.com/p/v-octopus/wiki/ArchitecturalUMLDesign ArchitecturalUMLDesign]  which describes the design decisions on the server. 
 
-vOctopus also makes usage of another programming language for Aspect-Oriented Programming (AOP) using AspectJ 5; Loggin was the Aspect implemented for the server. For more information on AOP, just take a look at which important areas are at the section [http://code.google.com/p/v-octopus/wiki/VOctopusAspects VOctopusAspects]. 
+vOctopus also makes usage of another programming language for Aspect-Oriented Programming (AOP) using AspectJ 5; Loggin was the Aspect implemented for the server. For more information on AOP, just take a look at which important areas are at the section [http://code.google.com/p/v-octopus/wiki/VOctopusAspects VOctopusAspects].
+
+You can browse the complete source code of the server at the trunk of the project's SVN repository at  
+http://code.google.com/p/v-octopus/source/browse
 
 Finally, the installations instructions are located at [http://code.google.com/p/v-octopus/wiki/InstallingVOctopus InstallingVOctopus].
 
