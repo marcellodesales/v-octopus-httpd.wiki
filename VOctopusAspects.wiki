@@ -17,10 +17,42 @@ Aspects is created using the aspect-oriented language AspectJ. In this case, it'
 
 In a nutshell, AspectJ comes handy in the case of the Loggin concern, something that's not an intrinsic part of the business logic of the Web Server. As a result, the aspect of Loggin is added to the following artifact:
 
-r20 Brings more details about this artifact...
-
 {{{
-http://code.google.com/p/v-octopus/source/browse/trunk/voctopusHttpd/src/edu/sfsu/cs/csc867/msales/voctopus/aspect/loggin/VOctopusExecutionLoggin.aj?r=20 
+package edu.sfsu.cs.csc867.msales.voctopus.aspect.loggin;
+
+import java.util.logging.Logger;
+import java.util.logging.Level;
+import org.aspectj.lang.Signature;
+
+/**
+ * Aspect responsible for the loggin of the entire application.
+ * @author marcello
+ * Feb 16, 2008 8:26:02 AM
+ */
+public aspect VOctopusExecutionLoggin {
+    
+    private Logger vologger = Logger.getLogger("tracer");
+
+    private VOctopusExecutionLoggin() {
+        this.vologger.setLevel(Level.ALL);
+    }
+    
+    pointcut aspects() : within(VOctopusExecutionLoggin);
+    
+    pointcut vOcotpusPackage() : execution(* edu.sfsu.cs.csc867.msales.voctopus..public(..)) || execution(edu.sfsu.cs.csc867.msales.voctopus..new(..));
+
+    pointcut excludedObjectCalls() : execution(* Logger.*(..));
+      
+    pointcut loggableCalls() : vOcotpusPackage() && !aspects() && !excludedObjectCalls();
+      
+    before() : loggableCalls() {
+        
+        if (this.vologger.isLoggable(Level.INFO)) {
+            Signature sig = thisJoinPointStaticPart.getSignature();
+            this.vologger.logp(Level.INFO, sig.getDeclaringType().getName(), sig.getName(), "Entering");
+        }
+    }
+}
 }}}
 
 Everything starts with the definition of pointcuts. Pointcuts are points in the system where you want AspectJ to verify, in order to be able to intercept that point and then waive the code with the changes you are going to make. 
