@@ -11,17 +11,19 @@ The first tests for caching was done with a basic Aspect that advices on the met
 
 == Caching Ascii files ==
 
-Our first evaluation demonstrates an improved performance in about 52.48% for the following request of a text-based file of 413Kb. This is an obvious result since the I/O operation to load the file into memory isn't necessary anymore. On the other hand, by holding arrays of lines in-memory might be considered a long-term problem. As a consequence, further investigation on contention policies must be done in order to avoid such memory usage. For example, if the requests are coming from the same client, and considering the time frame for those requests be shorter than a defined period of time, than we should consider a "client-time" contention policy.
+All ascii based files, text files, are cached on the same mapping.
 
 === Experiments Results ===
+
+Our first evaluation demonstrates an improved performance in about 52.48% for the first following requests of a text-based file of 413Kb, followed by performance improvements of about 79.19% in the fastest call. This is an obvious result since the I/O operation to load the file into memory isn't necessary anymore. On the other hand, by holding arrays of lines in-memory might be considered a long-term problem. As a consequence, further investigation on contention policies must be done in order to avoid such memory usage. For example, if the requests are coming from the same client, and considering the time frame for those requests be shorter than a defined period of time, than we should consider a "client-time" contention policy.
+
+Next, the log of the tracer Aspect demonstrates the 2 successfully requests to that file. The requests following _Request #1_ demonstrates 2 different aspects: fast performance, faster performance. In order to understand the following behavior, a brief review of the   Java Memory Model, suggested by Brian Brian Goetz at [Java theory and practice: Fixing the Java Memory Model, Part 1] should be considered to analyze how the Garbage Collector acts on such collections.
 
 The following file of 413Kb was read by the webserver for the experiments.
 
 {{{
 -rw-r--r--  1 marcello marcello 413K 2008-02-29 10:27 rfc2616.txt
 }}}
-
-Next, the log of the tracer Aspect demonstrates the 2 successfully requests to that file. 
 
 Request #1
 {{{
@@ -36,6 +38,55 @@ Request #2
 serving the file /home/marcello/development/workspace-sfsu/voctopusHttpd/webocean/rfc2616.txt
 From Cache
 Served 127.0.0.1 in 201ms
+}}}
+
+Request #3
+{{{
+serving the file /home/marcello/development/workspace-sfsu/voctopusHttpd/webocean/rfc2616.txt
+Now Cached
+Served 127.0.0.1 in 207ms
+}}}
+
+Request #4
+{{{
+serving the file /home/marcello/development/workspace-sfsu/voctopusHttpd/webocean/rfc2616.txt
+Now Cached
+Served 127.0.0.1 in 215ms
+}}}
+
+Request #5
+{{{
+serving the file /home/marcello/development/workspace-sfsu/voctopusHttpd/webocean/rfc2616.txt
+Now Cached
+Served 127.0.0.1 in 226ms
+}}}
+
+Request #6
+{{{
+serving the file /home/marcello/development/workspace-sfsu/voctopusHttpd/webocean/rfc2616.txt
+Now Cached
+Served 127.0.0.1 in 88ms
+}}}
+
+Request #7
+{{{
+serving the file /home/marcello/development/workspace-sfsu/voctopusHttpd/webocean/rfc2616.txt
+Now Cached
+Served 127.0.0.1 in 87ms
+}}}
+
+Request #8
+{{{
+serving the file /home/marcello/development/workspace-sfsu/voctopusHttpd/webocean/rfc2616.txt
+Now Cached
+Served 127.0.0.1 in 169ms
+}}}
+
+Request #9
+{{{
+serving the file /home/marcello/development/workspace-sfsu/voctopusHttpd/webocean/rfc2616.txt
+Now Cached
+Served 127.0.0.1 in 104ms
 }}}
 
 == CachingStaticContentAspect ==
