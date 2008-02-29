@@ -33,8 +33,8 @@ Served 127.0.0.1 in 423ms
 
 Request #2
 {{{
-Processing request for /rfc2616.txt
-Now Cached
+serving the file /home/marcello/development/workspace-sfsu/voctopusHttpd/webocean/rfc2616.txt
+From Cache
 Served 127.0.0.1 in 201ms
 }}}
 
