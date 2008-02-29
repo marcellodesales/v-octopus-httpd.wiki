@@ -11,7 +11,7 @@ The first tests for caching was done with a basic Aspect that advices on the met
 
 == Caching Ascii files ==
 
-Our first evaluation demonstrates an improved performance in about 52.48% for the following request of a text-based file of 413Kb. This is an obvious result since the I/O operation to load the file into memory isn't necessary anymore. On the other hand, by holding arrays of lines in-memory might be considered a long-term problem. As a consequence, strategies and contention policies must be implemented in order to avoid such memory usage. For example, if the requests are coming from the same client, and considering the time frame for those requests be shorter than a defined period of time, than we should consider a "client-time" contention policy.
+Our first evaluation demonstrates an improved performance in about 52.48% for the following request of a text-based file of 413Kb. This is an obvious result since the I/O operation to load the file into memory isn't necessary anymore. On the other hand, by holding arrays of lines in-memory might be considered a long-term problem. As a consequence, further investigation on contention policies must be done in order to avoid such memory usage. For example, if the requests are coming from the same client, and considering the time frame for those requests be shorter than a defined period of time, than we should consider a "client-time" contention policy.
 
 === Experiments Results ===
 
