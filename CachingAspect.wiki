@@ -1,9 +1,9 @@
-#summary This page explains about the caching mechanisms used on vOctopus
+#summary This page explains about how internal caching mechanisms  will be used on vOctopus
 #labels Featured,Phase-Design,Phase-Implementation
 
 = Introduction =
 
-Caching is an important cross-cut concern to be implemented in the server. Preliminary tests have shown that performance can be improved by more than 50% in speed just by avoiding I/O operations for large files. However, contention time for these files require further investigation and decide which types should be cached in-memory, etc. 
+Caching is an important cross-cut concern to be implemented in the server. Although we will be implementing the default Http/1.1 protocol mechanism, vOctopus will also add this feature internally by the implementation of retention mechanisms. Preliminary tests have shown that performance can be improved by more than 50% in speed just by avoiding I/O operations for large files. However, retention time for these files require further investigation and decide which types should be cached in-memory, etc. 
 
 = Details =
 
