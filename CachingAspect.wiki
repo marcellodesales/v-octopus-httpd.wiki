@@ -7,8 +7,9 @@ Caching is an important cross-cut concern to be implemented in the server. Altho
 
 As we need to evaluate retention policy, we will primarily be using MD5 computation as the key to the files. Investigation on the best approach must be considered. 
 
-http://ostermiller.org/utils/MD5.html
-http://www.twmacinta.com/myjava/fast_md5.php
+ * http://en.wikipedia.org/wiki/Md5
+ * http://ostermiller.org/utils/MD5.html
+ * http://www.twmacinta.com/myjava/fast_md5.php
 
 = Details =
 
