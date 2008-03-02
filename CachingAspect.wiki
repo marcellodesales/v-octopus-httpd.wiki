@@ -5,6 +5,11 @@
 
 Caching is an important cross-cut concern to be implemented in the server. Although we will be implementing the default Http/1.1 protocol mechanism, vOctopus will also add this feature internally by the implementation of retention mechanisms. Preliminary tests have shown that performance can be improved by more than 50% in speed just by avoiding I/O operations for large files. However, retention time for these files require further investigation and decide which types should be cached in-memory, etc. 
 
+As we need to evaluate retention policy, we will primarily be using MD5 computation as the key to the files. Investigation on the best approach must be considered. 
+
+http://ostermiller.org/utils/MD5.html
+http://www.twmacinta.com/myjava/fast_md5.php
+
 = Details =
 
 The first tests for caching was done with a basic Aspect that advices on the method that loads the ascii files' lines into memory. By using the "around" advice, the execution of the method String[] getResourceLines() is intercepted and the result of the execution of that method first is evaluated to then be cached. In this way, next method calls would return the values in the cache. 
