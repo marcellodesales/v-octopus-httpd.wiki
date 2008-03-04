@@ -1,5 +1,5 @@
 #summary Documentation verified while developing the vOctopus
-#labels Featured,Phase-QA,Phase-Design,Phase-Implementation,Phase-Requirements
+#labels Phase-QA,Phase-Design,Phase-Implementation,Phase-Requirements
 
 = Introduction =
 
