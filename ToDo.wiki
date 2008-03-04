@@ -1,5 +1,5 @@
 #summary The ToDo list for this project that must be developed
-#labels Featured,Phase-Requirements
+#labels Phase-Requirements
 
 = Introduction =
 
