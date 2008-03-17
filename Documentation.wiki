@@ -1,0 +1,74 @@
+#summary Main documentation of the server
+#labels Phase-Support,Phase-QA,Phase-Deploy
+
+== Requirements ==
+ * Java jdk 1.5 
+ * Windows / Unix operating System
+ * FireFox, Internet Explorer, Telnet, ...
+ 
+== Installing and Running ==
+ 
+ # Get the latest stable version at the Downloads section; 
+ # Unzip the contents of the file to your desired local location;
+  Ex: /home/_username_
+  
+ # Move htdocs folder (webocean) to your drive; This is the server document root folder 
+  * To change the path to the document root directory see Modifying Server Settings section;  
+ # Use Command Prompt and cd to the directory where you unzipped the server to 
+5)In command prompt window type in java –jar MyServer.jar 
+6)Your server is now running on port 8666 
+7)To see a test page, Open browser window and type in http://localhost:8866
+8)You should see content of the test page in your browser window 
+Modifying Server Settings 
+1)Our Server looks at several configuration files at start up to figure out the Server root directory, Document root, Alias, CGI Alias and Mime Types information 
+2)The most important configuration file in httpd.conf 
+a.This file contains information about server root, CGI Aliases and Aliases 
+3)To change these settings, first make a back up of the httpd.conf file 
+4)Open the file in notepad  and make appropriate changes
+a.Server Root: the root directory of your server
+b.Document Root:  the root where the server looks for document to run 
+c.Listen:  The port of the server 
+d.LogFile:  the location of the servers log file 
+e.AccessFile: the name of the access file, the server looks for
+f.ScriptAlias : CGI script alias 
+g.Alias:  document path Alias 
+5)Mime.types file contains information about known mime types of the server 
+Authentication 
+When a request is made to the Server, the server will look for .htaccess starting from the DocumentRoot and down.  If the file is present, then everything under this directory requires authentication.  If the file is found, we check if user provided authentication information.  The username and password are checked against .htpasswd file whose path is specified inside the .htaccess file. If the username and password combination is not correct we return a 401 response.    
+Access Control 
+Our server provides basic access control if the server is running on UNIX based system.  When a client makes a request for a file or a directory we check the permissions of the directory or the file.  If read permissions are not set, Server will return a response with 403 Status.  
+Mapping URLs to the file system
+When a request is made by a client, to decide what file to serve to the client, our server looks at the URL path and appends it to the DocumentRoot path which is specified in httpd.conf file.  In case the file specified is not strictly under the document root directory, the Server will look at Alias, which maps file system folder structure to the path specified in URL.  For example if inside httpd.conf the user specified the following 
+Alias /da1/  “c:/htdocs/ddir1/” and the request is made with the following URL
+http://localhost:8866/da1/index.html  the server will look for index.html file in c:/htdocs/ddir1 directory 
+Logfile 
+Every time a request is made, the server will write a log entry to a document whose location is specified in httpd.conf file.  By default this directory of the log file is ldir and the name is hd.log.  The log file contains basic information about the request to the server and the response made by the server along with the date and the IP of the requestor.  
+CGI
+In order to make CGI programs work properly we have configured our Server to permit CGI execution. We have done this by adding ScriptAlias directive to httpd.conf  file which tells the Server that specific directory is set aside for CGI execution.   
+Caching 
+To enable caching, with every OK (200) response the server sends back Last-Modified date for the file. The Server looks for If-Modified-Since header in the request and checks the modification date of the file against the received date.  If the file is not modified, the Server returns 304 status, otherwise 200 status is returned.  The Server Also looks for Pragma request header.  If the Pragma header is set to “no-cache” the server will always return 200 status.  
+Supported HTTP Request Methods 
+Our server supports the following http request methods 
+GET
+HEAD
+POST 
+PUT
+other methods aren’t implemented in this version.  
+Developer Documentation
+We have provided java docs for all the classes and public methods of our WebServer.  We have also added extensive comments in the code.  Below is an overview of the architecture and structure of our WebServer and some known issues.   
+Architecture
+We used the skeleton provided by Professor Yoon, and have implemented the functions according to the comments provided inside the skeleton.  We have implemented the following classes
+1)HttpConf  class:  This class is used to configure the WebServer, using setting provided in httpd.conf.  Instance of this class is created when the server starts inside MyServer class.  The httpd.conf file is parsed and all correct server runtime variables are set.  Then we parse mime.types file and create a hashtable containing all known mime types.  
+2)MyServer  class: this is the main class that starts the server.  It creates a new server socket, instantiates HttpConf object, and creates a new server thread for each request.  
+3)MyServerThread class:  To enable multithreading for our webserver, we implemented a MyServerThread class which extends Thread class.  Inside this class, when we receive a new request, we instantiate a new Request object and a new Response object,  get the input and the output streams from the client and call appropriate methods inside Response and Request class.  
+4)Request class: is used to store information and process information about the HTTP request.  The request is checked to make sure that it is valid by checking the request method and its structure.  If the request is not valid, the request class will set appropriate status: 400 for invalid request and 501 if the method is not implemented by the server.  This class can later be extended to accept more HTTP methods.  If the request is valid, we set up a string Hashtable that contains all the headers and a temp file that contains the body of the request if there is one.  
+5)Response class: Based on the request received, we create appropriate response.  For PUT we upload the file to our server, by copying the content of the request body file to a file on our server.  If the file was newly created we return status 201 and if the file already existed on the server our server will return 200 status. We also check mime table to return correct Content-Type in the response.  For HEAD and GET request, we check to make sure the file exists and is readable. If the requested url is a directory, we check if the directory contains index file.  If the file is found for GET and HEAD we check for authorization, if no authorization is needed for a GET request we check if the request contains a cache header, if so we check if the file on the client is up to date, if not we return 200 and the body of the file, if client file is up to date we return a 304 status code with no body.  For HEAD we do not check for caching and return 200 with no body. If authorization is needed we send back 401 status with WWW-authenticate:  Response header.  If the user name and password information doesn’t match with information inside .htpasswd file, we send back 401 response again until user enters correct log in information or cancels.  For CGI, we look for ScriptAlias inside the request url, and if the ScriptAlias is found we instantiate the environment object which will hold environment variables for CGI script execution.  We create the minimum necessary response headers and inside write output function we execute CGI script.  
+6)Environment class: this class holds all necessary environment variables for CGI execution.  
+7)Authorization class: Checks whether authorization is required for the requested resource and also checks provided user information against .htpasswd files.  
+
+
+
+
+Known Issues 
+1)Mime types in IE.  IE seems to disregard the Content-Type Response header which contains application/octet-stream.  When we send this response header for .aaa file, the IE browser still tries to open the file and does not bring up the save file as dialog. This is working properly in FireFox.  
+2)Testing PUT using the PutClient.jar test client.  When testing put using the provided client, the client always adds some encoded header and footer to the request.  We tested our put mechanism with other HTTP clients like Fiddler and did not have the same issue.  The output of the PutClient is also incorrect, when file is newly created the output of the client says UploadFailed, response=Created, however the upload did occur correctly, the file was uploaded and created and the content was copied over.  Again we tested this using Fiddler and did not have the same problem. If the file exists the output of the PutClient is upload completed response = <blank>.  The status code we return is 200, and we also tested this with Fiddler and did not have the same issue.  Everyone in our class has experienced the same issues with using the PutClient.  
