@@ -2,22 +2,31 @@
 #labels Phase-Support,Phase-QA,Phase-Deploy
 
 == Requirements ==
- * Java jdk 1.5 
- * Windows / Unix operating System
- * FireFox, Internet Explorer, Telnet, ...
+ * Java JRE 5
+ * AspectJ 5 
+ * Linux/Unix, Mac or Windows OS
+ * Firefox, Internet Explorer, Telnet browsers... 
  
-== Installing and Running ==
+== Installing ==
  
  # Get the latest stable version at the Downloads section; 
+
  # Unzip the contents of the file to your desired local location;
   Ex: /home/_username_
   
  # Move htdocs folder (webocean) to your drive; This is the server document root folder 
-  * To change the path to the document root directory see Modifying Server Settings section;  
- # Use Command Prompt and cd to the directory where you unzipped the server to 
-5)In command prompt window type in java –jar MyServer.jar 
-6)Your server is now running on port 8666 
-7)To see a test page, Open browser window and type in http://localhost:8866
+  * To change the path to the document root directory see *Modifying Server Settings* section;
+  
+ # Go to the directory where you unzipped the contents 
+
+ # In command prompt window type:
+  * Linux/Unix, Mac: ./vocotpus-start.sh
+  * Windows: cmd ./vocotpus-start.bat 
+
+At this point, you should see the message  _V-Octopus Web Serving running, waiting connections on localhost:1025_, where localhost is the 'ServerName' and 1025 is the 'Listen' configuration values. You can change these values by reading the *Modifying Server Settings* section.
+
+ # To see a test page, Open browser window and type in http://localhost:8866
+
 8)You should see content of the test page in your browser window 
 Modifying Server Settings 
 1)Our Server looks at several configuration files at start up to figure out the Server root directory, Document root, Alias, CGI Alias and Mime Types information 
