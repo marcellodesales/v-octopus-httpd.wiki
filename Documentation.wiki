@@ -264,3 +264,7 @@ Conditional requests can be performed and caching can be enabled/disabled on the
  * If-Modified-Since: Last-Modified: vOctopus server checks the If-Modified-Since header in the request verifies the modification date of the file against the received date. If the file is not modified, the server returns the 304 status, without any additional response body. Nevertheless, the 200 status is returned with complete body if the file has been changed. The Last-Modified response header will be checked.
  
  * Pragma: Last Modified: If the Pragma header is set to “no-cache” the server will always return 200 status.
+
+=== Memory Cache to increase decrease Server Load ===
+
+As an experiment, I developed an Aspect to intercept ASCII-based requests and save the file into memory, thus reducing throughput on the server file system, as well as memory load with the I/O operations. The entire description is available on the CachingAspect wiki page.
