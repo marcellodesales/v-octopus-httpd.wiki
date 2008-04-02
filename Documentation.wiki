@@ -4,7 +4,10 @@
 This is the main documentation of v-Octopus. This documentation is for the usage on production machines only. Other topics can be found as follows:
 
  * If you want to see how to build vOctopus from scratch, just go to the [http://code.google.com/p/v-octopus/wiki/BuildingVOctopus BuildingVoctopus] page;
- * If you are a developer interested on understanding the architecture, a UML class diagram is provided at [http://code.google.com/p/v-octopus/wiki/ArchitecturalUMLDesign ArchitecturalUMLDesign] wiki page along with descriptions of the main interfaces;
+ * If you are a developer interested on understanding the architecture:
+   * a UML class diagram is provided at [http://code.google.com/p/v-octopus/wiki/ArchitecturalUMLDesign ArchitecturalUMLDesign] wiki page along with descriptions of the main interfaces;
+   * The list of the current open issues are located at the [http://code.google.com/p/v-octopus/issues/list Issues] section;
+   * The complete source revisions are located at the [http://code.google.com/p/v-octopus/source/list Sources] section.
  * If you want to learn more about the usage of Aspect-Oriented Programming on v-Octopus to implement cross-cut concerns, just go to the [http://code.google.com/p/v-octopus/wiki/VOctopusAspects VOctopusAspects] wiki page.
 
 == Requirements ==
