@@ -219,8 +219,13 @@ PUT / HTTP/1.1
 User-Agent: Jakarta Commons-HttpClient/3.0
 Host: localhost:1025
 Expect: 100-continue
-Content-Length: 291
-Content-Type: multipart/form-data; boundary=O0MeDOEeDXTJYduH8n7iy8UDGB_33hTnuNUW
+Content-Length: 109784
+Content-Type: multipart/form-data; boundary=Q45i4LjEIwRjtTYrt3EHmLzwNE-YH5gP8
+
+--Q45i4LjEIwRjtTYrt3EHmLzwNE-YH5gP8
+Content-Disposition: form-data; name="hs_err_pid14993.log"; filename="hs_err_pid14993.log"
+Content-Type: application/octet-stream; charset=ISO-8859-1
+Content-Transfer-Encoding: binary
 }}}
 
 For the file on the body of this method, delimited by the boundary token, the file will be uploaded to the server to a temporary directory, and then will be moved to the Web Root directory, since the request was to the web root directory. As a result, the client will get the response of the outcome of the PUT request, and if "everything" works fine, here is an example of response:
@@ -233,6 +238,8 @@ Server: vOctopus/0.7
 Content-Length: 4096
 Served 127.0.0.1 in 119ms
 }}}
+
+Finally, this file can be requested as http://localhost:1025/hs_err_pid14993.log
 
 === Other request methods (CONNECT, DELETE, OPTIONS, TRACE)  ===
 
