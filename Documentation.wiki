@@ -1,5 +1,5 @@
 #summary Main documentation of the server
-#labels Phase-QA,Phase-Deploy
+#labels Phase-QA,Phase-Deploy,Featured
 
 This is the main documentation of v-Octopus. This documentation is for the usage on production machines only. Other topics can be found as follows:
 
