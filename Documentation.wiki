@@ -1,5 +1,11 @@
 #summary Main documentation of the server
-#labels Phase-Support,Phase-QA,Phase-Deploy
+#labels Phase-QA,Phase-Deploy
+
+This is the main documentation of v-Octopus. This documentation is for the usage on production machines only. Other topics can be found as follows:
+
+ * If you want to see how to build vOctopus from scratch, just go to the [http://code.google.com/p/v-octopus/wiki/BuildingVOctopus BuildingVoctopus] page;
+ * If you are a developer interested on understanding the architecture, a UML class diagram is provided at [http://code.google.com/p/v-octopus/wiki/ArchitecturalUMLDesign ArchitecturalUMLDesign] wiki page along with descriptions of the main interfaces;
+ * If you want to learn more about the usage of Aspect-Oriented Programming on v-Octopus to implement cross-cut concerns, just go to the [http://code.google.com/p/v-octopus/wiki/VOctopusAspects VOctopusAspects] wiki page.
 
 == Requirements ==
  * Java JRE 5 (http://java.sun.com)
@@ -146,58 +152,85 @@ In order to make CGI programs work properly, the server offers the usage of the 
  * Ruby;
  * Perl.
 
+Here is the configuration snippet from the httpd.conf file. If you want to add another handler, just register using the complete path to the language and the expected file extension to be executed.
+
+{{{
+CgiHandler /usr/bin/perl .pl
+CgiHandler /usr/bin/python .py
+CgiHandler /usr/bin/ruby .rb
+}}}
+
+The configuration for scripts can be done by just adding the script to the default cgi-bin directory or by using the ScriptAlias configuration settings. In this case, scripts or directories can be mapped: 
+
+{{{
+ScriptAlias /cgi-bin/ListDirectories.py "$VOCTOPUS_SERVER_ROOT/cgi-bin/src/edu/sfsu/cs/csc867/msales/voctopus/filesystem/ListDirectories.py"
+ScriptAlias /cgi-bin/ "$VOCTOPUS_SERVER_ROOT/cgi-bin/"
+ScriptAlias /cgi-bin2/ "$VOCTOPUS_SERVER_ROOT/cgi-bin2/"
+ScriptAlias /script/ "$VOCTOPUS_SERVER_ROOT/cgi-bin/"
+ScriptAlias /sa1/ "$VOCTOPUS_SERVER_ROOT/cgi-bin/"
+ScriptAlias /sa2/ "$VOCTOPUS_SERVER_ROOT/cgi-bin2/"
+}}}
+
 The successful execution of a script will generate a proper 200 status and the output of its execution, as well as it will take advantage of the ScriptAlias constants on the httpd.conf configuration file to make different script.
 
 http://v-octopus.googlecode.com/svn/trunk/voctopusHttpd/docs/screenshots/200-cgi.png
 
-On the other hand, when the execution of a script fail, the output of the execution of a given CGI call will generate the 500 status code, with the information retrieved from the exception that was thrown by the CGI sub-process.
+On the other hand, when the execution of a script fail, the output of the execution of a given CGI call will generate the 500 status code, with the information retrieved from the exception that was thrown by the CGI sub-process. Furthermore, depending if the implementation of the CGI outputs the error messages to the error OutputStream, then the error message is used on the 500 message response.
 
 http://v-octopus.googlecode.com/svn/trunk/voctopusHttpd/docs/screenshots/500.png
    
-=== Caching Mechanism === 
+= v-Octopus Server Features =  
+
+== Supported HTTP Request Methods == 
+
+The server supports the following request methods:
+
+=== GET Request Method ===
+
+The regular request to a file. It's shown entirely everything in this documentation by the screenshots.
+
+=== POST Request Method ===
+
+The request with a POST method is usually performed by a form submission and it can be tested using any CGI script that makes a form submission. See the CGI screenshots showing the information about the forms.
+
+=== HEAD Request Method ===
+
+The request method just returns the information about the resource being requested without including the body. The connection to the server is closed if the persistent connection headers are not provided.
+
+{{{
+HEAD / HTTP/1.1
+HTTP/1.1 200 OK
+Date: Wed, Mar 12 2008 15:04:00 PDT
+Last-Modified: Wed, Feb 20 2008 04:44:28 PST
+Expires: Thu, Mar 12 2009 15:04:00 PDT
+Server: vOctopus/0.7
+Connection closed by foreign host.
+}}}
+
+=== PUT Request Method ===
+
+The request with a PUT method uploads a file to the temporary directory on the system and transfer it to the file system path that matches to the web path. It can be tested using a form submission.
+
+=== Other request methods (CONNECT, DELETE, OPTIONS, TRACE)  ===
+
+If any of the other request methods defined by the Http protocol RFC is requested, a 501 response is returned and the connection is automatically closed by the server.
+
+{{{
+[marcello voctopusHttpd]$ telnet localhost 1025
+Trying 127.0.0.1...
+Connected to localhost.
+
+DELETE / HTTP/1.1
+HTTP/1.1 501 Not Implemented
+Date: Wed, Mar 12 2008 14:55:22 PDT
+Server: vOctopus/0.7
+Connection closed by foreign host.
+}}}
+
+== Caching Mechanism == 
 
 Conditional requests can be performed and caching can be enabled/disabled on the configuration httpd.conf file. In order to enable caching with every OK (200) response, the server has to perform checks on the request headers and then decide on the response back to the client. Let's talk about the request headers first... 
 
- *If-Modified-Since -> Last-Modified: vOctopus server checks the If-Modified-Since header in the request verifies the modification date of the file against the received date. If the file is not modified, the server returns the 304 status, without any additional response body. Nevertheless, the 200 status is returned with complete body if the file has been changed. The Last-Modified response header will be 
+ * If-Modified-Since: Last-Modified: vOctopus server checks the If-Modified-Since header in the request verifies the modification date of the file against the received date. If the file is not modified, the server returns the 304 status, without any additional response body. Nevertheless, the 200 status is returned with complete body if the file has been changed. The Last-Modified response header will be checked.
  
- * Pragma -> Last Modified: If the Pragma header is set to “no-cache” the server will always return 200 status.
-  
-Supported HTTP Request Methods 
-
-Our server supports the following http request methods 
-
-GET
-HEAD
-POST 
-PUT
-
-other methods aren’t implemented in this version.  
-
-Developer Documentation
-
-We have provided java docs for all the classes and public methods of our WebServer.  We have also added extensive comments in the code.  Below is an overview of the architecture and structure of our WebServer and some known issues.   
-
-Architecture
-
-We used the skeleton provided by Professor Yoon, and have implemented the functions according to the comments provided inside the skeleton.  We have implemented the following classes
-
-1)HttpConf  class:  This class is used to configure the WebServer, using setting provided in httpd.conf.  Instance of this class is created when the server starts inside MyServer class.  The httpd.conf file is parsed and all correct server runtime variables are set.  Then we parse mime.types file and create a hashtable containing all known mime types.  
-
-2)MyServer  class: this is the main class that starts the server.  It creates a new server socket, instantiates HttpConf object, and creates a new server thread for each request.  
-
-3)MyServerThread class:  To enable multithreading for our webserver, we implemented a MyServerThread class which extends Thread class.  Inside this class, when we receive a new request, we instantiate a new Request object and a new Response object,  get the input and the output streams from the client and call appropriate methods inside Response and Request class.  
-
-4)Request class: is used to store information and process information about the HTTP request.  The request is checked to make sure that it is valid by checking the request method and its structure.  If the request is not valid, the request class will set appropriate status: 400 for invalid request and 501 if the method is not implemented by the server.  This class can later be extended to accept more HTTP methods.  If the request is valid, we set up a string Hashtable that contains all the headers and a temp file that contains the body of the request if there is one.  
-
-5)Response class: Based on the request received, we create appropriate response.  For PUT we upload the file to our server, by copying the content of the request body file to a file on our server.  If the file was newly created we return status 201 and if the file already existed on the server our server will return 200 status. We also check mime table to return correct Content-Type in the response.  For HEAD and GET request, we check to make sure the file exists and is readable. If the requested url is a directory, we check if the directory contains index file.  If the file is found for GET and HEAD we check for authorization, if no authorization is needed for a GET request we check if the request contains a cache header, if so we check if the file on the client is up to date, if not we return 200 and the body of the file, if client file is up to date we return a 304 status code with no body.  For HEAD we do not check for caching and return 200 with no body. If authorization is needed we send back 401 status with WWW-authenticate:  Response header.  If the user name and password information doesn’t match with information inside .htpasswd file, we send back 401 response again until user enters correct log in information or cancels.  For CGI, we look for ScriptAlias inside the request url, and if the ScriptAlias is found we instantiate the environment object which will hold environment variables for CGI script execution.  We create the minimum necessary response headers and inside write output function we execute CGI script.  
-
-6)Environment class: this class holds all necessary environment variables for CGI execution.  
-
-7)Authorization class: Checks whether authorization is required for the requested resource and also checks provided user information against .htpasswd files.  
-
-
-
-
-Known Issues 
-1)Mime types in IE.  IE seems to disregard the Content-Type Response header which contains application/octet-stream.  When we send this response header for .aaa file, the IE browser still tries to open the file and does not bring up the save file as dialog. This is working properly in FireFox.  
-2)Testing PUT using the PutClient.jar test client.  When testing put using the provided client, the client always adds some encoded header and footer to the request.  We tested our put mechanism with other HTTP clients like Fiddler and did not have the same issue.  The output of the PutClient is also incorrect, when file is newly created the output of the client says UploadFailed, response=Created, however the upload did occur correctly, the file was uploaded and created and the content was copied over.  Again we tested this using Fiddler and did not have the same problem. If the file exists the output of the PutClient is upload completed response = <blank>.  The status code we return is 200, and we also tested this with Fiddler and did not have the same issue.  Everyone in our class has experienced the same issues with using the PutClient.  
+ * Pragma: Last Modified: If the Pragma header is set to “no-cache” the server will always return 200 status.
