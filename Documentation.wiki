@@ -212,7 +212,18 @@ Connection closed by foreign host.
 
 === PUT Request Method ===
 
-The request with a PUT method uploads a file to the temporary directory on the system and transfer it to the file system path that matches to the web path. It can be tested using a form submission.
+The request with a PUT method uploads a file to the temporary directory on the system and transfer it to the file system path that matches to the web path. It can be tested using a form submission. For example, consider the request code below. 
+
+{{{
+PUT / HTTP/1.1
+User-Agent: Jakarta Commons-HttpClient/3.0
+Host: localhost:1025
+Expect: 100-continue
+Content-Length: 291
+Content-Type: multipart/form-data; boundary=O0MeDOEeDXTJYduH8n7iy8UDGB_33hTnuNUW
+}}}
+
+For the file on the body of this method, delimited by the boundary token, the file will be uploaded to the server to a temporary directory, and then will be moved to the Web Root directory, since the request was to the web root directory.
 
 === Other request methods (CONNECT, DELETE, OPTIONS, TRACE)  ===
 
