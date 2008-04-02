@@ -223,7 +223,16 @@ Content-Length: 291
 Content-Type: multipart/form-data; boundary=O0MeDOEeDXTJYduH8n7iy8UDGB_33hTnuNUW
 }}}
 
-For the file on the body of this method, delimited by the boundary token, the file will be uploaded to the server to a temporary directory, and then will be moved to the Web Root directory, since the request was to the web root directory.
+For the file on the body of this method, delimited by the boundary token, the file will be uploaded to the server to a temporary directory, and then will be moved to the Web Root directory, since the request was to the web root directory. As a result, the client will get the response of the outcome of the PUT request, and if "everything" works fine, here is an example of response:
+
+{{{
+HTTP/1.1 201 Created
+Date: Wed, Mar 12 2008 16:24:04 PDT
+Location: /
+Server: vOctopus/0.7
+Content-Length: 4096
+Served 127.0.0.1 in 119ms
+}}}
 
 === Other request methods (CONNECT, DELETE, OPTIONS, TRACE)  ===
 
