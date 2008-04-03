@@ -192,6 +192,29 @@ The server supports the following request methods:
 
 The regular request to a file. It's shown entirely everything in this documentation by the screenshots.
 
+The implementation of Cache Mechanism can return no body when the request uses the cache request header If-Modified-Since
+
+Request 
+{{{
+GET /icons/folder.gif HTTP/1.1
+Host: localhost:1025
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US; rv:1.8.1.12) Gecko/20080207 Ubuntu/7.10 (gutsy) Firefox/2.0.0.12
+Accept: image/png,*/*;q=0.5
+Accept-Language: en-us,en;q=0.8,pt-br;q=0.5,es;q=0.3
+Accept-Encoding: gzip,deflate
+Accept-Charset: ISO-8859-1,utf-8;q=0.7,*;q=0.7
+Keep-Alive: 300
+Connection: keep-alive
+Referer: http://localhost:1025/cgi-bin-old/
+If-Modified-Since: Sat, Oct 09 2004 15:01:33 PDT
+}}}
+
+Response
+{{{
+Processing request for /icons/folder.gif
+HTTP/1.1 304 Not Modified
+}}}
+
 === POST Request Method ===
 
 The request with a POST method is usually performed by a form submission and it can be tested using any CGI script that makes a form submission. See the CGI screenshots showing the information about the forms.
