@@ -93,13 +93,24 @@ When a request is made to vOctopus web server, it will analyze the list of the p
 </Directory>
 }}}
 
-In case of a match, the server will ask the user to authenticate in case the path being requested is located as a sub-path of it.
+In case of a match, the server will ask the user to authenticate in case the path being requested is located as a sub-path of it. A request to a given resource will generate a response as follows:
+
+{{{
+HTTP/1.1 401 Unauthorized
+Host: localhost:1025
+Date: Thu, Apr 03 2008 03:01:08 PDT
+Last-Modified: Sat, Mar 01 2008 02:28:19 PST
+Server: vOctopus/0.7
+WWW-Authenticate: Basic realm="Selected Users Secure Directories"
+Connection: close
+Transfer-Encoding: chunked
+}}} 
+
+The browser will then require the user to provide additional information about the authentication as shown on the next screen-shot.
 
 http://v-octopus.googlecode.com/svn/trunk/voctopusHttpd/docs/screenshots/401-request.png
 
-After providing the username and password, the user will be authenticated by being checked against the _.htpasswd_ file whose path is specified by AuthDigestFile or AuthUserFile (depending the AuthType used). vOctopus complies to the specification of the Apache Web Server and you can follow its [http://httpd.apache.org/docs/1.3/howto/auth.html specification]. 
-
-Consider the following request:
+After providing the username and password, a new request is sent to the server as follows:
 
 {{{
 GET /cgi-bin-old/ HTTP/1.1
@@ -115,6 +126,8 @@ If-Modified-Since: Sat, Mar 01 2008 02:28:19 PST
 Cache-Control: max-age=0, max-age=0
 Authorization: Basic bWFyY2VsbG86dXRuMjlvYWQ=
 }}}
+
+The user will be authenticated by being checked against the _.htpasswd_ file whose path is specified by AuthDigestFile or AuthUserFile (depending the AuthType used). vOctopus complies to the specification of the Apache Web Server and you can follow its [http://httpd.apache.org/docs/1.3/howto/auth.html specification]. 
 
 If the username and password combination does not match with the ones defined by the configuration file, 401 response is sent back to the client as specified by the HTTP protocol requirements. Otherwise, the requested document will be displayed as expected.    
 
