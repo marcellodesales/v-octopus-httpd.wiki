@@ -217,7 +217,26 @@ HTTP/1.1 304 Not Modified
 
 === POST Request Method ===
 
-The request with a POST method is usually performed by a form submission and it can be tested using any CGI script that makes a form submission. See the CGI screenshots showing the information about the forms.
+The request with a POST method is usually performed by a form submission and it can be tested using any CGI script that makes a form submission. The subprocess to execute the CGI using a POST request must add the request variables and values from the request. Consider the following request:
+
+{{{
+POST /cgi-bin/showcgi.pl HTTP/1.1
+Host: localhost:1025
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US; rv:1.8.1.12) Gecko/20080207 Ubuntu/7.10 (gutsy) Firefox/2.0.0.12
+Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+Accept-Language: en-us,en;q=0.8,pt-br;q=0.5,es;q=0.3
+Accept-Encoding: gzip,deflate
+Accept-Charset: ISO-8859-1,utf-8;q=0.7,*;q=0.7
+Keep-Alive: 300
+Connection: keep-alive
+Referer: http://localhost:1025/showcgi.html
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 32
+
+string=thisIsMyValue&checkbox=on
+}}}
+
+The request parameters must be decoded from the request. Total support for attachments are made by reading the boundary tokens. See the PUT request example for that. In this request the variables are "string" and "checkbox". These values are passed to the subprocess by using the process OutputStream. By default, the CGI script that expects POST variables must read them from the InputStream of its process.
 
 === HEAD Request Method ===
 
