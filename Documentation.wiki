@@ -10,6 +10,8 @@ This is the main documentation of v-Octopus. This documentation is for the usage
    * The complete source revisions are located at the [http://code.google.com/p/v-octopus/source/list Sources] section.
  * If you want to learn more about the usage of Aspect-Oriented Programming on v-Octopus to implement cross-cut concerns, just go to the [http://code.google.com/p/v-octopus/wiki/VOctopusAspects VOctopusAspects] wiki page.
 
+http://v-octopus.googlecode.com/svn/trunk/voctopusHttpd/docs/screenshots/welcome.png
+
 == Requirements ==
  * Java JRE 5 (http://java.sun.com)
  * AspectJ 5 (http://aspectj.eclipse.org)
@@ -30,8 +32,6 @@ This is the main documentation of v-Octopus. This documentation is for the usage
 At this point, you should see the message _V-Octopus Web Serving running, waiting connections on localhost:1025_, where 'localhost' and '1025' are respectively the 'ServerName' and the 'Listen' configuration values. You can change these values by reading the *Modifying Server Settings* section.
  # To see a test page, Open browser window and type in http://localhost:1025
 
-http://v-octopus.googlecode.com/svn/trunk/voctopusHttpd/docs/screenshots/welcome.png
-
 After the installation procedure, verify that you have a list of the following directories:
 
  * _bin_: where all the executables are located;
@@ -46,8 +46,6 @@ After the installation procedure, verify that you have a list of the following d
  * _webocean_: document root of this server (for historical purposes), containing the main web resources to be served. 
 
 vOctopus web server is highly configurable by its *INSTALATION_DIR/conf/httpd.conf* configuration file. It is very similar to the Apache's in regards to the configuration constants, and it will also include some new ones. In this way, it is very important that this file exists and contains all the necessary configuration settings needed in order to properly have vOctopus loaded. However, in case of any problem, error messages will be displayed with directions to solve the situation.
-
-http://v-octopus.googlecode.com/svn/trunk/voctopusHttpd/docs/screenshots/dirs.png
 
 == Access Control == 
 
