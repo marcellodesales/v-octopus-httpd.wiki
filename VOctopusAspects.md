@@ -1,7 +1,5 @@
-#summary This document describes all the Aspects implemented to overcome certain cross-cutting concerns of the webserver.
-#labels Featured,Phase-Implementation,Phase-Design
 
-= Introduction =
+# Introduction 
 
 Aspect-Oriented Programming is the paradigm of programming languages that complements Object-Oriented Programming in a way to avoid intrusive code that does not make part of the business logic of a given section. Examples of those are Loggin, Persistence, Security, Cache, Code Policy, and so on.  
 
@@ -9,15 +7,15 @@ VOctopus will make use of Aspects when necessary in order to increase productivi
 
 The ideas were described at my blog entry [http://distributed-agility.blogspot.com/2008/02/aop-rescued-me-today.html AOP rescued me today].
 
-= Details =
+# Details 
 
-== VOctopusWebServerLoggin Aspect ==
+## VOctopusWebServerLoggin Aspect 
 
 Aspects is created using the aspect-oriented language AspectJ. In this case, it's related to Java, but you can find others online that adapts to other programming language.
 
 In a nutshell, AspectJ comes handy in the case of the Loggin concern, something that's not an intrinsic part of the business logic of the Web Server. As a result, the aspect of Loggin is added to the following artifact:
 
-{{{
+```
 package edu.sfsu.cs.csc867.msales.voctopus.aspect.loggin;
 
 import java.util.logging.Logger;
@@ -53,7 +51,7 @@ public aspect VOctopusExecutionLoggin {
         }
     }
 }
-}}}
+```
 
 Everything starts with the definition of pointcuts. Pointcuts are points in the system where you want AspectJ to verify, in order to be able to intercept that point and then waive the code with the changes you are going to make. 
 

@@ -1,11 +1,9 @@
-#summary The installation process of the current version of vOctopus
-#labels Featured,Phase-QA
 
-= Introduction =
+# Introduction 
 
 This document describes the basics to install the server. 
 
-= Setup =
+# Setup 
 
  # First, you need to download one of the releases deployed at the Downloads main section and unzip the package contents into a directory of your preference. 
 
@@ -15,8 +13,8 @@ This document describes the basics to install the server.
 
  # Run the script called _voctopus-start.sh_ to run the server. At this point you should see the following message: 
 
-{{{
+```
 V-Octopus Web Serving running, waiting connections on port 1025
-}}}
+```
 
 Where 1025 is the port chosen in your machine. You should specify the localhost as the domain. In this case, hit your preferred browser at http://localhost:1025. 

@@ -1,11 +1,9 @@
-#summary The ToDo list for this project that must be developed
-#labels Phase-Requirements
 
-= Introduction =
+# Introduction 
 
 All the features to be developed must be described here. Before striking them, make sure to describe which revision on the trunk the feature was "Feature Complete".
 
-= Document Root =
+# Document Root 
 
 The core functionality which is necessary for the Web server.
 
@@ -21,11 +19,11 @@ The core functionality which is necessary for the Web server.
   * (r31) ~~Configuration of DocumentIndex handing from httpd.conf~~
   * (yXX) Implementation of the Fancy Indexing for directory listing, including images and sorting by mechanisms
 
-== Server Side Includes ==
+## Server Side Includes 
 
 Implementation and support...
  
-== Authentication ==
+## Authentication 
 
 The authentication mechanisms, based on different methods:
 
@@ -33,13 +31,13 @@ The authentication mechanisms, based on different methods:
  * (yXX) Module to check permissions on a database through JDBC
  * 
 
-== Proxy Servers ==
+## Proxy Servers 
 
-== Caching Validation ==
+## Caching Validation 
 
 Implementation of cache verification and handling for Proxy servers, etc.
 
-== CGI Scripting ==
+## CGI Scripting 
 
 Execution of any CGI related code through the implementation of modules
 
@@ -48,20 +46,20 @@ Execution of any CGI related code through the implementation of modules
  * (yXX) Implementation of Ruby Execution Handlers
  * (yXX) Implementation of Perl Execution Handlers
 
-== Loggin Capabilities ==
+## Loggin Capabilities 
  * (yXX) Access Log: Web Server Access Log, based on Log4J pattern configuration included on httpd.conf
 
-{{{
+```
 marmot.usc.edu - - [17/Feb/1999:23:21:09 -0800] "GET / HTTP/1.0" 200 1316
 128.125.229.195 - - [23/Feb/1999:10:32:09 -0800] "GET / HTTP/1.1" 200 1316
-}}}
+```
 
  * (yXX) Error Log: All excetions are stored here with what and reason
 
-{{{
+```
 [Tue Feb  6 13:45:02 1999] httpd: access to /home/
 scf-13/csci665/www/cocomo/member.html failed for sunset.usc.edu, reason: No file matching URL: /cocomo/member.html from http://nunki.usc.edu:8080/cocomo/
-}}}
+```
 
-== Application Programmer’s Interface ==
+## Application Programmer’s Interface 
  * API will be deployed as a form of Web services

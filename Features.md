@@ -1,15 +1,13 @@
-#summary Features implemented, planned, or ideas
-#labels Phase-Requirements
 
-= Introduction =
+# Introduction 
 
 The server may contain different features, from core to Web services APIs...
 
-= Details =
+# Details 
 
-== Core ==
+## Core 
 
-== Web Services == 
+## Web Services == 
 
 APIs suggested...
 

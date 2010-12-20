@@ -1,7 +1,5 @@
-#summary The summary of each release with important notes
-#labels Featured,Phase-Support,Phase-Deploy
 
-= Introduction =
+# Introduction 
 
 You will find important details on the features of each release of vOctopus. Look at the different features and always use the newest version available in the Downloads page. Starting from version 0.2, you can take a look at the [http://code.google.com/p/v-octopus/wiki/ArchitecturalUMLDesign ArchitecturalUMLDesign]  which describes the design decisions on the server. 
 
@@ -12,9 +10,9 @@ http://code.google.com/p/v-octopus/source/browse
 
 Finally, the installations instructions are located at [http://code.google.com/p/v-octopus/wiki/InstallingVOctopus InstallingVOctopus].
 
-= Release History =
+# Release History 
 
-== vOctopus 0.2.2 ==
+## vOctopus 0.2.2 
 
  * Full support to handle file not found
 http://v-octopus.googlecode.com/svn-history/r42/trunk/voctopusHttpd/docs/Screenshot-404NotFoundHandled-MozillaFirefox.png
@@ -29,14 +27,14 @@ http://v-octopus.googlecode.com/svn-history/r42/trunk/voctopusHttpd/docs/Screens
 http://v-octopus.googlecode.com/svn-history/r42/trunk/voctopusHttpd/docs/Screenshot-UnknownFileHandled-MozillaFirefox.png
 
  * Support to the following Apache configuration variables:
-{{{
+```
    http://code.google.com/p/v-octopus/source/browse/trunk/voctopusHttpd/conf/httpd.conf
-}}}
+```
 
-== vOctopus 0.2 ==
+## vOctopus 0.2 
 
  * First version with the updated architectural changes;
 
-== vOctopus 0.1 ==
+## vOctopus 0.1 
 
  * First draft of the server, running with the skeleton provided;

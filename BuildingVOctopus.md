@@ -1,7 +1,5 @@
-#summary This page describes how you can build v-octopus releases using Apache ANT
-#labels Phase-Deploy,Featured
 
-= Introduction =
+# Introduction 
 
 I'm assuming you have basic knowledge of Apache ANT and its build.xml file structure, as well as of JAVA :) (of course!) The only thing you need to do is to run:
 
@@ -9,14 +7,14 @@ I'm assuming you have basic knowledge of Apache ANT and its build.xml file struc
  * An exec directory containing the distributed v-octopus web server;
  * A zip file from v-octopus web server.
 
-= Details =
+# Details 
 
 Using Eclipse IDE, ran the server-side build and the output was as follows:
 
 
 Here is the output of my first package that was uploaded into Google Code Downloads section:
 
-{{{
+```
 Buildfile: /home/marcello/development/workspace-sfsu/voctopusHttpd/build.xml
 init:
 del:
@@ -58,4 +56,4 @@ Location=[http://v-octopus.googlecode.com/files/v-octopus-webserver-0.2.2.1.zip]
 BUILD SUCCESSFUL
 Total time: 4 seconds
 
-}}}
+```
