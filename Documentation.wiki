@@ -14,16 +14,16 @@ http://v-octopus.googlecode.com/svn/trunk/voctopusHttpd/docs/screenshots/welcome
 
 == Requirements ==
  * Java JRE 5 (http://java.sun.com)
- * AspectJ 5 (http://aspectj.eclipse.org)
+ * AspectJ (http://aspectj.eclipse.org)
  * Linux/Unix, Mac or Windows OS 
- * Firefox, Internet Explorer, Telnet browsers... 
+ * Chrome, Firefox, Internet Explorer, ... browsers... 
  
 == Installing and Testing Drive ==
  
  # Get the latest stable version at the Downloads section; 
  # Unzip the contents of the file to your desired local location;
   Ex: /home/_username_
- # Move htdocs folder (webocean) to your drive; This is the server document root folder 
+ # Move htdocs folder (htdocs) to your drive; This is the server document root folder 
   * To change the path to the document root directory see *Modifying Server Settings* section;
  # Go to the directory where you unzipped the contents 
  # In command prompt window type:
@@ -43,7 +43,7 @@ After the installation procedure, verify that you have a list of the following d
  * _logs_: directory containing the logs from the server _access.log_; 
  * _soa-ws_: directory for web services components (experimental);
  * _tmp_: directory used to hold the temporary files from uploaded files from PUT requests;
- * _webocean_: document root of this server (for historical purposes), containing the main web resources to be served. 
+ * _htdocs_: document root of this server (for historical purposes), containing the main web resources to be served. 
 
 vOctopus web server is highly configurable by its *INSTALATION_DIR/conf/httpd.conf* configuration file. It is very similar to the Apache's in regards to the configuration constants, and it will also include some new ones. In this way, it is very important that this file exists and contains all the necessary configuration settings needed in order to properly have vOctopus loaded. However, in case of any problem, error messages will be displayed with directions to solve the situation.
 
@@ -83,7 +83,7 @@ http://v-octopus.googlecode.com/svn/trunk/voctopusHttpd/conf/httpd.conf
 When a request is made to vOctopus web server, it will analyze the list of the pre-defined Directory entries on the _httpd.conf_ and it will try to match the requested resource with one of the protected directories. The following is a protected directory definition...
 
 {{{
-<Directory "$VOCTOPUS_SERVER_ROOT/webocean/cgi-bin-old">
+<Directory "$VOCTOPUS_SERVER_ROOT/htdocs/cgi-bin-old">
      AuthType Digest 
      AuthName "Selected Users MD5-secured Directories"  
      AuthDigestFile $VOCTOPUS_SERVER_ROOT/conf/.digest
