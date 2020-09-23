@@ -11,6 +11,7 @@ This is the main documentation of v-Octopus. This documentation is for the usage
 http://v-octopus.googlecode.com/svn/trunk/voctopusHttpd/docs/screenshots/welcome.png
 
 ## Requirements 
+
  * Java JRE 5 (http://java.sun.com)
  * AspectJ (http://aspectj.eclipse.org)
  * Linux/Unix, Mac or Windows OS 
@@ -18,34 +19,34 @@ http://v-octopus.googlecode.com/svn/trunk/voctopusHttpd/docs/screenshots/welcome
  
 ## Installing and Testing Drive 
  
- # Get the latest stable version at the Downloads section; 
- # Unzip the contents of the file to your desired local location;
+* Get the latest stable version at the Downloads section; 
+* Unzip the contents of the file to your desired local location;
   Ex: /home/_username_
- # Move htdocs folder (htdocs) to your drive; This is the server document root folder 
+* Move htdocs folder (htdocs) to your drive; This is the server document root folder 
   * To change the path to the document root directory see *Modifying Server Settings* section;
- # Go to the directory where you unzipped the contents 
- # In command prompt window type:
+* Go to the directory where you unzipped the contents 
+  *  In command prompt window type:
   * Linux/Unix, Mac: ./vocotpus-start.sh
   * Windows: cmd ./vocotpus-start.bat 
 At this point, you should see the message _V-Octopus Web Serving running, waiting connections on localhost:1025_, where 'localhost' and '1025' are respectively the 'ServerName' and the 'Listen' configuration values. You can change these values by reading the *Modifying Server Settings* section.
- # To see a test page, Open browser window and type in http://localhost:1025
+  * To see a test page, Open browser window and type in http://localhost:1025
 
 After the installation procedure, verify that you have a list of the following directories:
 
- * _bin_: where all the executables are located;
- * _cgi-bin_: default directory for the cgi-scripts;
- * _conf_: directory with the configuration files _httpd.conf_ and _mime.types_;
- * _docs_: additional documentation of the server including the Developer's API, screenshots, etc;
- * _errors_: directory containing the customizable Server-Side Include pages for HTTP errors such as 404, 500 and 501 errors;
- * _icons_: the default list of icons for the fancy directory listing;
- * _logs_: directory containing the logs from the server _access.log_; 
- * _soa-ws_: directory for web services components (experimental);
- * _tmp_: directory used to hold the temporary files from uploaded files from PUT requests;
- * _htdocs_: document root of this server (for historical purposes), containing the main web resources to be served. 
+* _bin_: where all the executables are located;
+* _cgi-bin_: default directory for the cgi-scripts;
+* _conf_: directory with the configuration files _httpd.conf_ and _mime.types_;
+* _docs_: additional documentation of the server including the Developer's API, screenshots, etc;
+* _errors_: directory containing the customizable Server-Side Include pages for HTTP errors such as 404, 500 and 501 errors;
+* _icons_: the default list of icons for the fancy directory listing;
+* _logs_: directory containing the logs from the server _access.log_; 
+* _soa-ws_: directory for web services components (experimental);
+* _tmp_: directory used to hold the temporary files from uploaded files from PUT requests;
+* _htdocs_: document root of this server (for historical purposes), containing the main web resources to be served. 
 
 vOctopus web server is highly configurable by its *INSTALATION_DIR/conf/httpd.conf* configuration file. It is very similar to the Apache's in regards to the configuration constants, and it will also include some new ones. In this way, it is very important that this file exists and contains all the necessary configuration settings needed in order to properly have vOctopus loaded. However, in case of any problem, error messages will be displayed with directions to solve the situation.
 
-## Access Control == 
+## Access Control
 
 In order to provide better security mechanisms, vOctopus webserver provides basic access control when running on any NIX based system (Mac, Linux, Unix...).  When a client makes a request for a resource, the read permission is verified against the user who started the server, and the regular file systems' permission schema. If read permissions are not set, Server will return a response with 403 Status.  
 
@@ -63,17 +64,17 @@ Make sure you save a local backup from the original and additional _httpd.conf_ 
 
 The following is a list with the main configuration parameters found on the httpd.conf file:
 
- * ServerRoot: the root directory of your server;
- * DocumentRoot: the root where the server looks for document to run; 
- * Listen: the port of the web server to be used on the HTTP requests; 
- * LogFile: the location of the servers log file 
- * ScriptAlias: CGI script alias used on the server;
- * Alias: document path alias; 
- * MimeTypes file contains information about known mime types; 
- * Directory tag: a protected directory starting from the document root that contains a protection with username and password. Users accessing the server path that matches this directory will be asked to authenticate against the _.htpasswd_ file located at the place indicated on the Directory tag. 
+* ServerRoot: the root directory of your server;
+* DocumentRoot: the root where the server looks for document to run; 
+* Listen: the port of the web server to be used on the HTTP requests; 
+* LogFile: the location of the servers log file 
+* ScriptAlias: CGI script alias used on the server;
+* Alias: document path alias; 
+* MimeTypes file contains information about known mime types; 
+* Directory tag: a protected directory starting from the document root that contains a protection with username and password. Users accessing the server path that matches this directory will be asked to authenticate against the _.htpasswd_ file located at the place indicated on the Directory tag. 
 
 ```
-http://v-octopus.googlecode.com/svn/trunk/voctopusHttpd/conf/httpd.conf
+conf/httpd.conf
 ```
 
 ### Enabling authentication for specific directories with <Directory> ones... 
@@ -104,7 +105,7 @@ Transfer-Encoding: chunked
 
 The browser will then require the user to provide additional information about the authentication as shown on the next screen-shot.
 
-http://v-octopus.googlecode.com/svn/trunk/voctopusHttpd/docs/screenshots/401-request.png
+docs/screenshots/401-request.png
 
 After providing the username and password, a new request is sent to the server as follows:
 
